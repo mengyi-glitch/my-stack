@@ -1,0 +1,11 @@
+{
+  "extraKnownMarketplaces": {
+    "mystack": {
+      "source": { "source": "github", "repo": "<owner>/my-stack" }
+    }
+  },
+  "enabledPlugins": {
+    "mystack@mystack": true,
+    "pstack@mystack": true
+  }
+}

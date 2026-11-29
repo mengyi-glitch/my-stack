@@ -1,0 +1,9 @@
+# Changelog
+
+Each entry: what changed, the lesson and evidence behind it, and what it removed or replaced. Tag releases (`v0.1.0`, ...) so projects can pin one.
+
+## Unreleased
+
+- External AI review pass (critique checked against these files by an independent reviewer). Checks name a near-miss to reject; merge evidence is the CI run on the merged commit; Reviewer keeps proven regressions outside the done check, SIMPLIFY replaced by one RISK finding; promotion reviewed locally before any public push and the scan covers commit and PR text; metrics given denominators and task IDs; requirements not yet due are pending, not failing; reversals no longer count required reverts; owner-decision guard asks before building an alternative; red-then-green for fixes; check scripts and CI locked; golden tasks stay private; lint budget 120 lines. Fixed: promotion gate passed `--deny` in an order the script ignored.
+
+- Initial library: five core skills (clarify-requirements, setup-project-environment, create-agent-team, reflect, keep-context-lean) with reference files; case studies; guards registry; promotion and sanitization gate; marketplace listing this plugin and pstack (pinned upstream commit).

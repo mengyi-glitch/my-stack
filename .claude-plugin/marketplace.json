@@ -1,0 +1,24 @@
+{
+  "name": "mystack",
+  "owner": { "name": "my-stack maintainers" },
+  "metadata": {
+    "description": "The mystack core plugin, plus pstack by Lauren Tan (poteto), its main reference, pinned to a tested commit."
+  },
+  "plugins": [
+    {
+      "name": "mystack",
+      "source": "./",
+      "description": "Core skills: clarify-requirements, setup-project-environment, create-agent-team, reflect, keep-context-lean."
+    },
+    {
+      "name": "pstack",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/cursor/plugins.git",
+        "path": "harness/pstack/claude-code",
+        "sha": "4d5593ed7f5d978ab643800443aad3d8c131d289"
+      },
+      "description": "Optional. pstack by Lauren Tan (poteto), MIT licensed, installed from its upstream repository (cursor/plugins). Not copied into this repository."
+    }
+  ]
+}
