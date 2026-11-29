@@ -40,7 +40,7 @@ Push this repository to GitHub, then pick one way.
 }
 ```
 
-Drop the `pstack@mystack` line to leave pstack out. Claude Code offers to install the enabled plugins when the folder is trusted. To pin a release, add `"ref": "v0.1.0"` to the source.
+Drop the `pstack@mystack` line to leave pstack out. The pstack pin is a commit, because upstream has no tags; a weekly workflow (`update-pstack`) opens a PR when a newer one exists, and the version shows in that PR. Claude Code offers to install the enabled plugins when the folder is trusted. To pin a release, add `"ref": "v0.1.0"` to the source.
 
 **From the Claude Code prompt.**
 
@@ -78,8 +78,11 @@ my-stack/
 ├── golden/                    invented regression fixtures (real tasks stay in each project)
 ├── scripts/
 │   ├── lint-skills.sh         frontmatter, size budget, references exist, sanitization
-│   └── check-sanitized.sh     secrets, personal paths, emails, project denylist
-├── ci/gate.yml                CI workflow: move it to .github/workflows/ to enable
+│   ├── check-sanitized.sh     secrets, personal paths, emails, project denylist
+│   └── update-pstack-pin.sh   moves the pstack pin to the newest upstream commit
+├── .github/workflows/
+│   ├── gate.yml               CI: lint, sanitization, plugin and marketplace validation
+│   └── update-pstack.yml      weekly: opens a PR when upstream pstack has a newer commit
 ├── GUARDS.md                  registry: mistake, guard, enforced by, first seen
 └── CHANGELOG.md
 ```
