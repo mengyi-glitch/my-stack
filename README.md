@@ -14,13 +14,14 @@ pstack itself can be installed alongside, from its upstream repository, through 
 
 | Skill | Say or do | It does |
 | --- | --- | --- |
+| `banana-mode` | `/mystack:banana-mode` | Entry point. Restates the goal, then routes the request to the skill and part below that fits, with the rules that hold across all of them. Manual only |
 | `clarify-requirements` | A rough ask, an attached brief or rubric, "requirements changed", "I'm stuck" | Writes a measurable brief, extracts quoted requirements, or drafts a read-only diagnosis brief |
 | `setup-project-environment` | "Set up the project environment" | Adds gates, a done-blocking hook, CI, locked requirements with an evaluator-copy acceptance check, a verify skill and the lesson inbox |
 | `create-agent-team` | "Create an agent team" | Picks the smallest team, writes each prompt, isolates the judges, reruns findings, records the outcome |
 | `reflect` | "Reflect" or "quick reflect" | Turns logged lessons into ranked, evidence-backed proposals. Changes nothing itself |
 | `keep-context-lean` | Token cost climbing, or one task far over budget | Measures, diagnoses one cause, tries and records a mitigation |
 
-Five skills, one job each, short descriptions. Detail sits in each skill's `references/` folder and is read only when a step needs it. In Claude Code, plugin skills are namespaced, for example `/mystack:reflect`.
+Five skills, one job each, short descriptions, plus `banana-mode`, a manual-only router that adds no always-on context. Detail sits in each skill's `references/` folder and is read only when a step needs it. In Claude Code, plugin skills are namespaced, for example `/mystack:reflect`.
 
 ## Install in a project
 
@@ -66,6 +67,7 @@ my-stack/
 │   ├── plugin.json            this repository is the plugin
 │   └── marketplace.json       lists mystack (./) and pstack (upstream, pinned commit)
 ├── skills/
+│   ├── banana-mode/           entry router to the five skills below (manual only)
 │   ├── clarify-requirements/  references: task-brief, stuck-brief, requirements-file
 │   ├── setup-project-environment/  references: project-files, acceptance-run.sh, verify-app
 │   ├── create-agent-team/     references: role-catalog, team-setup-prompt
