@@ -77,6 +77,7 @@ my-stack/
 │   ├── how-it-works.md        the loop, the six rules, where guidance lives, the runbook
 │   └── case-studies.md        four failures and the guard each added
 ├── prompts/README.md          index of the paste-ready prompt templates
+├── examples/                  sample project settings files
 ├── golden/                    invented regression fixtures (real tasks stay in each project)
 ├── scripts/
 │   ├── lint-skills.sh         frontmatter, size budget, references exist, sanitization
@@ -85,6 +86,10 @@ my-stack/
 ├── .github/workflows/
 │   ├── gate.yml               CI: lint, sanitization, plugin and marketplace validation
 │   └── update-pstack.yml      weekly: opens a PR when upstream pstack has a newer commit
+├── AGENTS.md                  shared multi-agent workflow, model routing and repo rules
+├── CLAUDE.md                  Claude Code pointer to AGENTS.md and plan.md
+├── .clinerules                Cline (local worker) pointer and single-file guardrails
+├── plan.md                    live repo state, locked decisions, contracts and task list
 ├── GUARDS.md                  registry: mistake, guard, enforced by, first seen
 └── CHANGELOG.md
 ```

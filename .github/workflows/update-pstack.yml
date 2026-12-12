@@ -1,0 +1,41 @@
+name: update-pstack
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+jobs:
+  update-pstack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and update pstack pin
+        id: pin
+        run: |
+          PR_BODY="$RUNNER_TEMP/pstack-pr.md" bash scripts/update-pstack-pin.sh
+          if git diff --quiet; then
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          else
+            bash scripts/lint-skills.sh
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open or update pull request and start gate
+        if: steps.pin.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="chore/update-pstack-pin"
+          git checkout -B "$branch"
+          git add .claude-plugin/marketplace.json CHANGELOG.md
+          git -c user.name="github-actions[bot]" -c user.email="<>" commit -m "chore: update pstack pin"
+          git push --force origin "$branch"
+          pr_num="$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')"
+          if [[ -n "$pr_num" ]]; then
+            gh pr edit "$pr_num" --body-file "$RUNNER_TEMP/pstack-pr.md"
+          else
+            gh pr create --base main --head "$branch" --title "chore: update pstack pin" --body-file "$RUNNER_TEMP/pstack-pr.md"
+          fi
+          gh workflow run gate.yml --ref "$branch"
