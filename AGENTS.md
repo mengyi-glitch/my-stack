@@ -4,17 +4,19 @@ Rules for every agent in this repo. State, decisions and tasks live in [plan.md]
 
 This repo is the `mystack` Claude Code plugin: skills, reference files, shell scripts, docs. It is public. No application code.
 
-## Workflow (pstack)
+## Workflow (`my-stack` + `pstack`)
 
-`how -> architect -> tdd -> verify at runtime -> unslop`
+- **Outer governance (`my-stack`):** `banana-mode` routes across `clarify-requirements` (Part A brief, Part B quoted requirements, Part C requirement change, Part D 2-fail stuck brief), `setup-project-environment`, `keep-context-lean`, `create-agent-team` (writers share context; judges do not), and `reflect` (propose-only).
+- **Inner execution (`pstack`):** `how -> architect -> tdd -> verify at runtime -> unslop` (or `poteto-mode` for single-session runs; `teach` + `interrogate` for learning).
 
-| Step | Owner | Output | Exit gate |
-| --- | --- | --- | --- |
-| `how` | Repo Explorer | Facts with `file:line`, marked `(inferred)` or `NOT FOUND` when not read | Planner can name every file the task touches |
-| `architect` | Technical Manager | Contract changes in plan.md "Interface Contracts", file ownership per worker | Contracts written before any code |
-| `tdd` | Lead Coder, Token-Saver Worker | Failing check first, then the change | Check shown red, then green |
-| verify at runtime | Coordinator & Verifier | Commands run and their output | All gates in plan.md "Verification Proof" pass on the final tree |
-| `unslop` | Lead Coder, checked by Verifier | Dead text, filler, duplicate rules removed | No SKILL.md over budget, no unrequested extras |
+| Step | Skill (`stack`) | Owner | Output | Exit gate |
+| --- | --- | --- | --- | --- |
+| Scope | `clarify-requirements` (`my-stack`) | Planner | Measurable brief or read-only stuck diagnosis (Part D after 2 fails) | Done-when check named upfront |
+| Explore | `how` / `why` (`pstack`) | Repo Explorer | Facts with `file:line`, marked `(inferred)` or `NOT FOUND` when not read | Planner can name every file the task touches |
+| Design | `architect` (`pstack`) | Technical Manager | Contract changes in plan.md "Interface Contracts", right-sized file ownership per worker | Contracts written before any code |
+| Build | `tdd` (`pstack`) | Complex Core / Lead Coder / Token-Saver Worker | Failing check first, then the change | Check shown red, then green |
+| Verify | `create-agent-team` Reviewer (`my-stack`) | Coordinator & Verifier | Commands run and their output in fresh context | All gates in plan.md "Verification Proof" pass on the final tree |
+| Clean & Reflect | `unslop` (`pstack`) + `reflect` (`my-stack`) | Coder + Verifier | Dead text/filler stripped; repeatable lessons logged to `INBOX.md` | No SKILL.md over budget, no unrequested extras |
 
 ## Team routing & model priority
 
